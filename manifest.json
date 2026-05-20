@@ -2,7 +2,7 @@
   "name": "Bathzone Games",
   "short_name": "Batchzone",
   "description": "A progressive web app for my website.",
-  "start_url": "/",
+  "start_url": "/Batchzone",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
