@@ -23,21 +23,28 @@
     />
   </head>
   <body class="bg-polka text-white">
-    <header class="bg-white border-b border-gray-700">
+    <header class="bg-white border-b border-gray-200">
       <div
         class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between relative"
       >
-        <a href="index.html"><img src="images/logo.svg" alt="BATCHZONE" class="h-7 sm:h-9" /></a>
+        <img src="images/logo.svg" alt="BATCHZONE" class="h-7 sm:h-9" />
         <div class="navigation-container flex items-center gap-3 sm:gap-5">
-          <button class="hover:text-[#1a7a7a] transition-colors text-sm sm:text-base">About</button>
+          <button class="text-gray-700 hover:text-[#1a7a7a] transition-colors text-sm sm:text-base">
+            About
+          </button>
           <a
             href="mailto:dwight00100@gmail.com?subject=Suggestion%20for%20Your%20Game&body=Hi,%20I%20have%20a%20suggestion%20for%20your%20app:%0A%0A%0A%3C%3C%20Please%20describe%20your%20suggestion%20here.%20%3E%3E"
-            ><button class="hover:text-[#1a7a7a] transition-colors text-sm sm:text-base">
+            ><button
+              class="text-gray-700 hover:text-[#1a7a7a] transition-colors text-sm sm:text-base"
+            >
               Suggestions
+              <!-- <i class="fa-solid fa-envelope"></i> -->
             </button>
           </a>
           <a href="notice.html"
-            ><button class="hover:text-[#1a7a7a] transition-colors text-sm sm:text-base">
+            ><button
+              class="text-gray-700 hover:text-[#1a7a7a] transition-colors text-sm sm:text-base"
+            >
               Download
             </button>
           </a>
@@ -83,41 +90,52 @@
           </p>
         </div>
 
-        <div
-          class="grid grid-cols-2 md:grid-cols-2 gap-0 w-full rounded-lg overflow-hidden text-white shadow-lg mb-6 text-sm"
-        >
-          <!-- Header row -->
-          <div class="bg-[#26344c] px-4 py-3 text-left font-semibold border-b border-gray-700">
-            Word
-          </div>
-          <div class="bg-[#26344c] px-4 py-3 text-left font-semibold border-b border-gray-700">
-            Hint
-          </div>
-
-          <!-- Data rows -->
-
+        <form action="">
           <div
-            class="notepad bg-[#1d2d46] hover:bg-[#1d2d46]/90 transition-colors border-t border-gray-700"
-            contenteditable="true"
-            spellcheck="false"
-          ></div>
-          <div
-            class="notepad bg-[#1d2d46] hover:bg-[#1d2d46]/90 transition-colors border-t border-l border-gray-700"
-            contenteditable="true"
-            spellcheck="false"
-          ></div>
-        </div>
+            class="table-container w-full rounded-lg overflow-hidden text-white shadow-lg mb-6 text-sm"
+            id="table-container"
+          >
+            <!-- Header row -->
+            <div>
+              <div class="bg-[#26344c] text-left font-semibold border-b border-gray-700">Word</div>
+              <div class="bg-[#26344c] text-left font-semibold border-b border-gray-700">Hint</div>
+            </div>
 
-        <div class="flex items-center flex-wrap gap-x-4 justify-between mb-4 sm:mb-5">
-          <div>
-            <h2 class="font-bold">Submit for review</h2>
-            <p class="mb-4">
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sapiente beatae vel facere
-              ullam provident fugiat!
-            </p>
+            <!-- Data rows -->
+
+            <div class="table-row">
+              <input
+                class="notepad transition-colors"
+                placeholder="write word"
+                spellcheck="false"
+                required
+              />
+              <div>
+                <input
+                  class="notepad transition-colors"
+                  placeholder="write hint"
+                  spellcheck="false"
+                  required
+                  id="meow"
+                />
+                <button>
+                  <i class="fa-solid fa-xmark table-remove-button"></i>
+                </button>
+              </div>
+            </div>
           </div>
-          <button class="bg-[#5863F8] font-semibold p-2 rounded-lg min-w-30">Submit</button>
-        </div>
+
+          <div class="flex items-center flex-wrap gap-x-4 justify-between mb-4 sm:mb-5">
+            <div>
+              <h2 class="font-bold">Submit for review</h2>
+              <p class="mb-4">
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sapiente beatae vel facere
+                ullam provident fugiat!
+              </p>
+            </div>
+            <button class="bg-[#5863F8] font-semibold p-2 rounded-lg min-w-30">Submit</button>
+          </div>
+        </form>
       </div>
       <div class="bg-[#19253a] flex flex-col border border-gray-800 p-6 rounded-lg">
         <div class="flex items-center flex-wrap gap-x-4 justify-between mb-4 sm:mb-5">
@@ -204,5 +222,6 @@
         </div>
       </div>
     </footer>
+    <script src="./scripts/panel.js"></script>
   </body>
 </html>

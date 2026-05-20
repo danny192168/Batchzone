@@ -1,27 +1,43 @@
-.notepad {
-  outline: none;
-}
-
-.notepad:not(:has(div)) {
-  padding: 0.5rem 0.75rem;
-}
-
-.notepad > div {
-  padding: 0.5rem 0.75rem;
-  color: white;
-}
-
-.notepad > div:hover {
-  background: #1f2e48;
-}
-
-.notepad > div:not(:first-child) {
-  border-top: solid 1px #364153;
-}
-
 /* PATTERN */
 .bg-polka {
   background-color: #19253a;
   background-image: radial-gradient(#19253a 1px, #101828 1px);
   background-size: 1rem 1rem;
+}
+
+.table-container > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  background: #1d2d46;
+}
+
+.table-container > div > * {
+  padding-inline: calc(var(--spacing) * 4) /* 1rem = 16px */;
+  padding-block: calc(var(--spacing) * 3) /* 0.75rem = 12px */;
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+  border-color: oklch(37.3% 0.034 259.733);
+}
+
+.table-container > div:nth-child(2) > *:nth-child(2),
+.table-container > div:nth-child(2) ~ * > *:nth-child(2) {
+  /* border-left-width: 1px; */
+  border-left-style: var(--tw-border-style);
+  border-left-width: 1px;
+}
+
+.table-container > div:nth-child(2) > *:hover {
+  background: rgb(27, 42, 66);
+}
+
+.table-container > div input {
+  outline: none;
+  width: 100%;
+}
+
+.table-container > div > div {
+  display: grid;
+  place-items: center;
+  grid-template-columns: auto 2rem;
 }
