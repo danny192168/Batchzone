@@ -43,7 +43,12 @@ const ASSETS_TO_PRECACHE = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_PRECACHE);
+      const urlsToCache = ASSETS_TO_PRECACHE.map((asset) => {
+        return typeof asset === "string" ? encodeURI(asset) : asset;
+      });
+      return cache.addAll(urlsToCache);
+    }).catch((error) => {
+      console.error("SW precache failed:", error);
     }),
   );
   self.skipWaiting(); // Activate immediately
