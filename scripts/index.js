@@ -2,7 +2,7 @@
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("/service-worker.js", { scope: "/" })
+      .register("./service-worker.js", { scope: "./" })
       .then((registration) => {
         console.log("SW registered:", registration);
       })
@@ -19,5 +19,11 @@ function isStandalonePWA() {
 
 // Optional: Hide download button if already installed
 if (isStandalonePWA()) {
-  document.querySelector(".download-btn")?.style.setProperty("display", "none");
+  const downloadBtn =
+    document.querySelector(".download-btn") ||
+    Array.from(document.querySelectorAll("button")).find(
+      (btn) => btn.textContent.trim().toLowerCase() === "download",
+    );
+
+  downloadBtn?.style.setProperty("display", "none");
 }
