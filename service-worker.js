@@ -39,17 +39,32 @@ const ASSETS_TO_PRECACHE = [
   // Add ALL static resources your app needs offline
 ];
 
-// Install: Pre-cache all essential assets
+// Install: Pre-cache all essential assets (robust: fetch each and cache successes)
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      const urlsToCache = ASSETS_TO_PRECACHE.map((asset) => {
-        return typeof asset === "string" ? encodeURI(asset) : asset;
-      });
-      return cache.addAll(urlsToCache);
-    }).catch((error) => {
-      console.error("SW precache failed:", error);
-    }),
+    (async () => {
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const urls = ASSETS_TO_PRECACHE.map((a) => (typeof a === "string" ? encodeURI(a) : a));
+
+        await Promise.all(
+          urls.map(async (url) => {
+            try {
+              const resp = await fetch(url, { credentials: "same-origin" });
+              if (!resp || !resp.ok) {
+                console.warn("SW precache skipped (bad response):", url, resp && resp.status);
+                return;
+              }
+              await cache.put(url, resp.clone());
+            } catch (err) {
+              console.warn("SW precache fetch failed for:", url, err);
+            }
+          }),
+        );
+      } catch (err) {
+        console.error("SW precache overall error:", err);
+      }
+    })(),
   );
   self.skipWaiting(); // Activate immediately
 });
