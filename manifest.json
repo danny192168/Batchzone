@@ -4,7 +4,7 @@
   "description": "A progressive web app for my website.",
   "start_url": "/Batchzone",
   "scope": "/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#ffffff",
   "theme_color": "#0f172a",
   "lang": "en",
