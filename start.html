@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="Bachzone: Guess the impostor" />
+    <meta property="og:description" content="Free game version" />
+    <meta property="og:image" content="https://danny192168.github.io/Batchzone/images/game2.jpg" />
+    <meta property="og:url" content="https://danny192168.github.io/Batchzone/" />
+    <meta property="og:type" content="website" />
+
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <title>Welcome to Batch Zone</title>
+    <link rel="stylesheet" href="styles/index.css" />
+    <link href="styles/output.css" rel="stylesheet" />
+    <link rel="icon" href="images/logo-icon.svg" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body class="bg-gray-900 text-white">
+    <header class="bg-white border-b border-gray-200">
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between relative"
+      >
+        <img src="images/logo.svg" alt="BATCHZONE" class="h-7 sm:h-9" />
+        <div class="navigation-container flex items-center gap-3 sm:gap-5">
+          <a href="https://github.com/danny192168/Batchzone"
+            ><button
+              class="text-gray-700 hover:text-[#1a7a7a] transition-colors text-sm sm:text-base"
+            >
+              Github
+            </button></a
+          >
+          <a
+            href="mailto:dwight00100@gmail.com?subject=Suggestion%20for%20Your%20Game&body=Hi,%20I%20have%20a%20suggestion%20for%20your%20app:%0A%0A%0A%3C%3C%20Please%20describe%20your%20suggestion%20here.%20%3E%3E"
+            ><button
+              class="text-gray-700 hover:text-[#1a7a7a] transition-colors text-sm sm:text-base"
+            >
+              Suggestions
+              <!-- <i class="fa-solid fa-envelope"></i> -->
+            </button>
+          </a>
+
+          <button
+            class="bg-[#1a7a7a] text-white px-4 sm:px-5 py-2 rounded-lg hover:bg-[#156565] transition-colors text-sm sm:text-base"
+          >
+            Login
+          </button>
+        </div>
+        <label class="hamburger menu-icon" for="menu-toggle">
+          <input type="checkbox" id="menu-toggle" class="hidden" />
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </label>
+      </div>
+    </header>
+    <!-- HEro -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-12" id="hero">
+      <div class="max-w-3xl">
+        <h1 class="text-2xl sm:text-5xl tracking-tight mb-4 sm:mb-6 text-gray-100 font-bold">
+          Bring your batchmates and friends together with fun games
+        </h1>
+        <p class="text-base sm:text-xl text-gray-200 mb-6 sm:mb-8">
+          Create lasting memories with games designed for all ages.
+          <strong class="text-[#1a7a7a]">I made it free, you don't have to pay it!!</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- Card Container -->
+    <section
+      class="game-card-section max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex gap-4 sm:gap-8 items-center justify-center mb-6 sm:mb-12"
+      id="games"
+    >
+      <div
+        class="game-card rounded-lg overflow-hidden relative pb-20 active:brightness-75 shadow-lg shadow-[#00000082]"
+      >
+        <a href="Pinoy Henyo/index.html">
+          <img src="images/draft1.png" />
+          <div
+            class="game-card-description absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/100 via-black/80 to-transparent z-10"
+          >
+            <h4 class="sm:text-3xl text-xl font-bold flex gap-2 flex-wrap">
+              Pinoy Henyo
+              <!-- <span
+                class="text-[#b6174b] text-[0.7rem] sm:bg-gray-100 my-auto rounded-lg sm:p-1 sm:px-2 h-min"
+                >ON DEVELOPMENT</span
+              > -->
+            </h4>
+            <p>
+              One player guesses a certain subject with his friends by asking them questions
+              answered only by yes, no or maybe.
+            </p>
+          </div>
+        </a>
+      </div>
+      <div
+        class="game-card rounded-lg overflow-hidden relative pb-20 active:brightness-75 shadow-lg shadow-[#00000082]"
+      >
+        <a href="setup.html">
+          <img src="images/draft2.png" />
+          <div
+            class="game-card-description absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/100 via-black/80 to-transparent z-10"
+          >
+            <h4 class="sm:text-3xl text-xl font-bold">Impostor Game</h4>
+            <p>
+              One player guesses a certain subject with his friends by asking them questions
+              answered only by yes, no or maybe.
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+    <!-- Notice modal -->
+    <dialog
+      id="notice-modal"
+      class="top-1/2 left-1/2 transform translate-x-[-50%] translate-y-[-50%] inset-0 z-10 bg-gray-900 p-5 outline-none rounded-lg min-h-50 max-w-2xl w-5/6 gap-3 shadow-lg text-white backdrop:bg-black/80"
+    >
+      <h2 class="font-bold text-xl mb-2">Notice, this is an early access Product</h2>
+      <article class="text-justify text-gray-200">
+        <p>
+          Dear early users, thank you for playing. Please report any bugs you find, and excuse any
+          unfinished parts or rough edges.
+        </p>
+        <br />
+        <p>
+          The <strong class="text-[#176d6d]">wordlist</strong> used in this current version are
+          <strong class="text-[#b6174b]">AI-generated (Hundred of them)</strong> with Meta AI so it
+          lacks some contexts for our understanding.
+          <strong>You can help in making these wordlists at any categories you want.</strong>
+          <a href="https://web.facebook.com/dwight.wal" class="outline-none font-bold">here</a>.
+        </p>
+        <br />
+        <p>
+          However, this product is <strong>completely free</strong> ✨, and still with many rooms
+          for improvement. 🤘
+        </p>
+        <br />
+      </article>
+      <div class="w-full flex">
+        <button
+          class="bg-gray-950 p-2 text-white mt-auto mx--auto rounded-lg outline-none font-bold shadow-lg mx-auto w-full max-w-80"
+          id="close-modal-button"
+        >
+          Proceed
+        </button>
+      </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0A0F19] text-gray-300 mt-auto">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div class="grid sm:grid-cols-3 gap-8">
+          <div>
+            <h4 class="text-white mb-4 font-bold">BATCHZONE</h4>
+            <p class="text-sm text-gray-400">Social games for everyone to enjoy together</p>
+          </div>
+          <div>
+            <h4 class="text-white mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#hero" class="hover:text-white transition-colors">About</a></li>
+              <li><a href="#games" class="hover:text-white transition-colors">Games</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white mb-4">Connect</h4>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a
+                  href="https://web.facebook.com/duajt.uol"
+                  class="hover:text-white transition-colors"
+                  >Facebook</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://discord.com/users/1447836803150254201"
+                  class="hover:text-white transition-colors"
+                  >Discord</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/danny192168" class="hover:text-white transition-colors"
+                  >Github</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://cat-bolz.web.app/room.html"
+                  class="hover:text-white transition-colors"
+                  >Cat-bolz</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+          © 2026 BATCHZONE. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

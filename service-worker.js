@@ -3,6 +3,7 @@ const CACHE_NAME = "pwa-v1";
 const ASSETS_TO_PRECACHE = [
   "./",
   "./index.html",
+  "./start.html",
   "./notice.html",
   "./rolecards.html",
   "./setup.html",
@@ -36,6 +37,8 @@ const ASSETS_TO_PRECACHE = [
   "./Pinoy Henyo/timer.html",
   "./Pinoy Henyo/timer.js",
   "./Pinoy Henyo/celebrate.gif",
+  // CDN assets
+  "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css",
   // Add ALL static resources your app needs offline
 ];
 
@@ -50,12 +53,52 @@ self.addEventListener("install", (event) => {
         await Promise.all(
           urls.map(async (url) => {
             try {
-              const resp = await fetch(url, { credentials: "same-origin" });
+              // Use CORS mode for CDN resources
+              const resp = await fetch(url, { mode: "cors", credentials: "omit" });
               if (!resp || !resp.ok) {
                 console.warn("SW precache skipped (bad response):", url, resp && resp.status);
                 return;
               }
+
+              // Put the resource in cache
               await cache.put(url, resp.clone());
+
+              // If this is a CSS file, try to parse and preload any referenced font files
+              const contentType = resp.headers.get("content-type") || "";
+              if (contentType.includes("text/css")) {
+                try {
+                  const text = await resp.text();
+                  const urlMatches = Array.from(text.matchAll(/url\(["']?([^"')]+)["']?\)/g)).map(
+                    (m) => m[1],
+                  );
+                  await Promise.all(
+                    urlMatches
+                      .filter((u) => u && !u.startsWith("data:"))
+                      .map(async (u) => {
+                        try {
+                          // Resolve relative URLs against the CSS file
+                          const resolved =
+                            u.startsWith("http") || u.startsWith("//")
+                              ? u.startsWith("//")
+                                ? "https:" + u
+                                : u
+                              : new URL(u, url).href;
+                          const fontResp = await fetch(resolved, {
+                            mode: "cors",
+                            credentials: "omit",
+                          });
+                          if (fontResp && fontResp.ok) {
+                            await cache.put(resolved, fontResp.clone());
+                          }
+                        } catch (err) {
+                          console.warn("Failed to fetch referenced asset", u, err);
+                        }
+                      }),
+                  );
+                } catch (err) {
+                  console.warn("Failed to parse CSS for assets:", url, err);
+                }
+              }
             } catch (err) {
               console.warn("SW precache fetch failed for:", url, err);
             }
