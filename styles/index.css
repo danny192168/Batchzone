@@ -105,3 +105,16 @@
     display: none;
   }
 }
+
+.github-icon {
+  text-shadow:
+    3px 3px 5px #1a7a7a,
+    -2px -2px 9px #b6174b;
+  transition: text-shadow 0.3s ease-in-out;
+}
+
+.github-icon:hover {
+  text-shadow:
+    4px 4px 16px #1a7a7a,
+    -2px -2px 16px #b6174b;
+}

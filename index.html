@@ -88,7 +88,7 @@
       class="game-card-section max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex gap-4 sm:gap-8 items-center justify-center mb-6 sm:mb-12"
     >
       <div
-        class="game-card rounded-lg overflow-hidden relative pb-20 active:brightness-75 shadow-[0px_3px_5px_1px_rgb(0_0_0_/0.3)]"
+        class="game-card rounded-lg overflow-hidden relative pb-20 active:brightness-75 shadow-lg shadow-[#00000082]"
       >
         <a href="Pinoy Henyo/index.html">
           <img src="images/draft1.png" />
@@ -110,7 +110,7 @@
         </a>
       </div>
       <div
-        class="game-card rounded-lg overflow-hidden relative pb-20 active:brightness-75 shadow-[0px_3px_5px_1px_rgb(0_0_0_/0.3)]"
+        class="game-card rounded-lg overflow-hidden relative pb-20 active:brightness-75 shadow-lg shadow-[#00000082]"
       >
         <a href="setup.html">
           <img src="images/draft2.png" />
@@ -136,8 +136,8 @@
         </p>
         <div class="w-full flex justify-center mt-6">
           <button
-            class="bg-[#1a7a7a] p-3 font-bold text-md rounded-xl w-xs max-w-full active:bg-gray-200 active:text-gray-700 hover:bg-[#209393] hover:text-gray-100 shadow-md"
-            id="wide-install-button"
+            class="bg-[#1a7a7a] p-3 font-bold text-md rounded-xl w-xs max-w-full active:bg-gray-200 active:text-gray-700 hover:bg-[#209393] hover:text-gray-100 shadow-lg shadow-[#00000082]"
+            id="wide-install-button outline-none"
           >
             Install Now
           </button>
@@ -151,7 +151,7 @@
           Why play here?
         </h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          <div class="bg-[#0F141D] p-6 rounded-xl shadow-sm">
+          <div class="bg-[#0F141D] p-6 rounded-xl shadow-lg shadow-[rgba(0,0,0,0.4)]">
             <!-- <div class="text-3xl mb-3">⚡</div> -->
             <h3 class="text-lg mb-2 text-gray-100 font-bold">Convenience ✨</h3>
             <p class="text-sm text-gray-200 text-justify">
@@ -160,7 +160,7 @@
             </p>
           </div>
 
-          <div class="bg-[#0F141D] p-6 rounded-xl shadow-sm">
+          <div class="bg-[#0F141D] p-6 rounded-xl shadow-lg shadow-[rgba(0,0,0,0.4)]">
             <!-- <div class="text-3xl mb-3">♿</div> -->
             <h3 class="text-lg mb-2 text-gray-100 font-bold">Fun 🧸</h3>
             <p class="text-sm text-gray-200 text-justify">
@@ -169,7 +169,7 @@
             </p>
           </div>
 
-          <div class="bg-[#0F141D] p-6 rounded-xl shadow-sm">
+          <div class="bg-[#0F141D] p-6 rounded-xl shadow-lg shadow-[rgba(0,0,0,0.4)]">
             <!-- <div class="text-3xl mb-3">🎁</div> -->
             <h3 class="text-lg mb-2 text-gray-100 font-bold">Free 🎁</h3>
             <p class="text-sm text-gray-200 text-justify">
@@ -179,13 +179,12 @@
             </p>
           </div>
 
-          <div class="bg-[#0F141D] p-6 rounded-xl shadow-sm">
+          <div class="bg-[#0F141D] p-6 rounded-xl shadow-lg shadow-[rgba(0,0,0,0.4)]">
             <!-- <div class="text-3xl mb-3">🎉</div> -->
-            <h3 class="text-lg mb-2 text-gray-100 font-bold">Customizabilty 🎨</h3>
+            <h3 class="text-lg mb-2 text-gray-100 font-bold">Open Source 🔓🔑</h3>
             <p class="text-sm text-gray-200 text-justify">
-              I made this for the people to enjoy in there ways. More options and freedom to
-              contribute on the product. You can make your own category and set custom words. Lets
-              work this together!
+              It's completely open source. You can just make your own version or contribute to the
+              github repo.
             </p>
           </div>
         </div>
@@ -246,9 +245,32 @@
           <div>
             <h4 class="text-white mb-4">Connect</h4>
             <ul class="space-y-2 text-sm">
-              <li><a href="#" class="hover:text-white transition-colors">Facebook</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Discord</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Cat-bolz</a></li>
+              <li>
+                <a
+                  href="https://web.facebook.com/duajt.uol"
+                  class="hover:text-white transition-colors"
+                  >Facebook</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://discord.com/users/1447836803150254201"
+                  class="hover:text-white transition-colors"
+                  >Discord</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/danny192168" class="hover:text-white transition-colors"
+                  >Github</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://cat-bolz.web.app/room.html"
+                  class="hover:text-white transition-colors"
+                  >Cat-bolz</a
+                >
+              </li>
             </ul>
           </div>
         </div>
@@ -257,6 +279,11 @@
         </div>
       </div>
     </footer>
+    <div class="fixed bottom-4 right-4 z-100">
+      <a href="https://github.com/danny192168/Batchzone">
+        <i class="fa-brands fa-github sm:text-5xl text-4xl github-icon"></i>
+      </a>
+    </div>
     <script src="scripts/index.js"></script>
     <script>
       const noticeModal = document.getElementById("notice-modal");
