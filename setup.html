@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Guess the Impostor</title>
     <link rel="stylesheet" href="styles/impostor.css" />
     <link rel="stylesheet" href="styles/setup.css" />
@@ -105,7 +105,7 @@
       </div>
     </header>
     <div class="max-w-5xl mx-auto flex justify-between p-3 mt-3 text-gray-200">
-      <a href="index.html"
+      <a href="index.html" id="back-home"
         ><button class="text-2xl" id="back-button">
           <i class="fa-solid fa-angle-left text-shadow-sm"></i></button
       ></a>
@@ -274,5 +274,12 @@
       </div>
     </dialog>
     <script type="module" src="scripts/setup.js"></script>
+    <script>
+      if (sessionStorage.getItem("isPWA") == "true") {
+        // alert(123);
+        document.getElementById("back-home").setAttribute("href", "start.html");
+        console.log(document.getElementById("back-home").href, "1231231");
+      }
+    </script>
   </body>
 </html>

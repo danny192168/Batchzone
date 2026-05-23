@@ -72,7 +72,7 @@
     position: absolute;
     transition: all 1s;
     /* right: -0vw; */
-    bottom: calc(var(--app-height) * -1);
+    bottom: -100vh;
     background: rgba(12, 16, 26, 0.95);
     /* top: 1rem; */
     display: none;
@@ -81,7 +81,7 @@
     width: 100%;
     gap: 1rem;
     padding: 3rem 1rem;
-    height: var(--app-height);
+    height: 100vh;
     z-index: 100;
   }
 

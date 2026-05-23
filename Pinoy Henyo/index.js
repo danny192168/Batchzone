@@ -139,10 +139,11 @@ function caesarShift(str, shift) {
 const backButton = document.getElementById("back-button");
 
 backButton.addEventListener("click", () => {
+  const isPWA = sessionStorage.getItem("isPWA") == "true";
   if (content1.classList.contains("content-closed")) {
     content1.classList.remove("content-closed");
   } else {
-    window.location.href = "../index.html";
+    window.location.href = isPWA ? "../start.html" : "../index.html";
   }
 });
 
