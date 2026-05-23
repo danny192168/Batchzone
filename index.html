@@ -47,13 +47,15 @@
               <!-- <i class="fa-solid fa-envelope"></i> -->
             </button>
           </a>
-          <a href="notice.html"
-            ><button
+          <a href="#">
+            <button
+              id="install-button"
               class="text-gray-700 hover:text-[#1a7a7a] transition-colors text-sm sm:text-base"
             >
-              Download
+              Install
             </button>
           </a>
+
           <button
             class="bg-[#1a7a7a] text-white px-4 sm:px-5 py-2 rounded-lg hover:bg-[#156565] transition-colors text-sm sm:text-base"
           >
@@ -124,7 +126,24 @@
         </a>
       </div>
     </section>
-
+    <section>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+        <h3 class="font-bold text-xl mt-5">Install as Progressive Web App (PWA)</h3>
+        <p class="mt-3">
+          Download like a native app for offline and faster use by installing it as PWA. Try using
+          <strong>Chrome or other browsers</strong> if your browser doesn't allow installation.
+          Other browsers still lack support.
+        </p>
+        <div class="w-full flex justify-center mt-6">
+          <button
+            class="bg-[#1a7a7a] p-3 font-bold text-md rounded-xl w-xs max-w-full active:bg-gray-200 active:text-gray-700 hover:bg-[#209393] hover:text-gray-100 shadow-md"
+            id="wide-install-button"
+          >
+            Install Now
+          </button>
+        </div>
+      </div>
+    </section>
     <!-- FEATURES -->
     <section class="w-full bg-[#131A24] py-10">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
@@ -186,10 +205,9 @@
         <br />
         <p>
           The <strong class="text-[#176d6d]">wordlist</strong> used in this current version are
-          about a thousands of words <strong class="text-[#b6174b]">AI-generated</strong> with Meta
-          AI so it's not very contextualized.
-          <strong>You can help in making these wordlists at any categories you want.</strong> For
-          any suggestions and bug reports, send it on my messenger account
+          <strong class="text-[#b6174b]">AI-generated (Hundred of them)</strong> with Meta AI so it
+          lacks some contexts for our understanding.
+          <strong>You can help in making these wordlists at any categories you want.</strong>
           <a href="https://web.facebook.com/dwight.wal" class="outline-none font-bold">here</a>.
         </p>
         <br />
@@ -208,17 +226,6 @@
         </button>
       </div>
     </dialog>
-    <script>
-      const noticeModal = document.getElementById("notice-modal");
-      const closeModalBtn = document.getElementById("close-modal-button");
-      if (!sessionStorage.getItem("noticeViewed")) {
-        noticeModal.showModal();
-      }
-      closeModalBtn.addEventListener("click", () => {
-        noticeModal.close();
-        sessionStorage.setItem("noticeViewed", true);
-      });
-    </script>
 
     <!-- FOOTER -->
     <footer class="bg-[#0A0F19] text-gray-300 mt-auto">
@@ -251,5 +258,16 @@
       </div>
     </footer>
     <script src="scripts/index.js"></script>
+    <script>
+      const noticeModal = document.getElementById("notice-modal");
+      const closeModalBtn = document.getElementById("close-modal-button");
+      if (!sessionStorage.getItem("noticeViewed")) {
+        noticeModal.showModal();
+      }
+      closeModalBtn.addEventListener("click", () => {
+        noticeModal.close();
+        sessionStorage.setItem("noticeViewed", true);
+      });
+    </script>
   </body>
 </html>
