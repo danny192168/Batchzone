@@ -1,8 +1,23 @@
 const urlParams = new URLSearchParams(window.location.search);
-const urlWord = urlParams.get("word"); // "42"
-const urlTime = urlParams.get("time"); // "dark"
+let urlWord = urlParams.get("word"); // "42"
+let urlTime = urlParams.get("time"); // "dark"
 
-if (!urlParams.size) {
+// Check sessionStorage if URL params are missing (offline scenario)
+if (!urlWord || !urlTime) {
+  const savedGameState = sessionStorage.getItem("gameState");
+  if (savedGameState) {
+    try {
+      const state = JSON.parse(savedGameState);
+      urlWord = state.word;
+      urlTime = state.time;
+    } catch (err) {
+      console.warn("Failed to restore game state from sessionStorage:", err);
+    }
+  }
+}
+
+// Redirect only if no params and no saved state
+if (!urlWord || !urlTime) {
   window.location.href = "index.html";
 }
 
@@ -30,11 +45,10 @@ let gameData = {
   time: parseFloat(urlTime),
 };
 
+// Save game state to sessionStorage for offline recovery
+sessionStorage.setItem("gameState", JSON.stringify(gameData));
+
 console.log(gameData.word, urlTime);
-
-// DOM
-
-sessionStorage.getItem(gameData);
 
 const container = document.getElementById("container");
 

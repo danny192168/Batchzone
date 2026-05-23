@@ -126,34 +126,75 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Fetch: Offline-first strategy
+// Fetch: Offline-first strategy with intelligent fallback
 self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+
+  // Skip non-GET requests
+  if (request.method !== "GET") {
+    event.respondWith(fetch(request));
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((responseFromCache) => {
-      if (responseFromCache) {
-        return responseFromCache; // Serve from cache first
+    (async () => {
+      // Try to match the exact request first
+      let response = await caches.match(request);
+      if (response) {
+        return response;
       }
 
-      return fetch(event.request)
-        .then((response) => {
-          if (!response || response.status !== 200 || event.request.method !== "GET") {
-            return response;
-          }
-
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-
+      // For navigation requests, try removing query params and matching
+      if (request.mode === "navigate") {
+        const baseUrl = url.pathname;
+        const baseRequest = new Request(baseUrl, { method: "GET" });
+        response = await caches.match(baseRequest);
+        if (response) {
           return response;
-        })
-        .catch(() => {
-          // Offline fallback for navigation
-          if (event.request.mode === "navigate") {
-            return caches.match("./index.html");
+        }
+      }
+
+      // Try to fetch from network
+      try {
+        response = await fetch(request);
+
+        // Only cache successful GET responses
+        if (response && response.status === 200 && request.method === "GET") {
+          const responseToCache = response.clone();
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            cache.put(request, responseToCache);
+          } catch (err) {
+            console.warn("Failed to cache response:", err);
           }
-          return new Response("Offline", { status: 408 });
-        });
-    }),
+        }
+
+        return response;
+      } catch (error) {
+        // Network request failed, use offline fallback
+        console.warn("Fetch failed, using offline fallback:", url.pathname, error);
+
+        // For navigation requests, try to serve a cached version
+        if (request.mode === "navigate") {
+          // Try the requested page first
+          let fallback = await caches.match(request);
+          if (!fallback) {
+            // Try without query params
+            fallback = await caches.match(new Request(url.pathname));
+          }
+          if (!fallback) {
+            // Last resort: serve index.html
+            fallback = await caches.match("./index.html");
+          }
+          if (fallback) {
+            return fallback;
+          }
+        }
+
+        // For non-navigation requests, return offline response
+        return new Response("Offline - Resource Not Available", { status: 503 });
+      }
+    })(),
   );
 });
