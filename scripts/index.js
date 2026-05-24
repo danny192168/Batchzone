@@ -30,6 +30,51 @@ if (isStandalonePWA()) {
 
 // DOM
 
+// Utility: detect PWA install support.
+// - `supportsPWAInstall()` -> returns boolean (quick heuristic)
+// - `supportsPWAInstall({ wait: true, timeout: 5000 })` -> returns Promise<boolean>
+function supportsPWAInstall(options = {}) {
+  const immediate =
+    "onbeforeinstallprompt" in window || typeof window.BeforeInstallPromptEvent !== "undefined";
+
+  // If caller doesn't want to wait, return immediate boolean
+  if (!options || !options.wait) return immediate;
+
+  // Otherwise return a Promise<boolean> that resolves true when the browser
+  // fires `beforeinstallprompt`, or false if the optional `timeout` elapses.
+  return new Promise((resolve) => {
+    if (immediate) return resolve(true);
+
+    let settled = false;
+    let timer = null;
+
+    const handler = (e) => {
+      try {
+        e.preventDefault();
+      } catch (err) {}
+      if (settled) return;
+      settled = true;
+      window.removeEventListener("beforeinstallprompt", handler);
+      if (timer) clearTimeout(timer);
+      resolve(true);
+    };
+
+    window.addEventListener("beforeinstallprompt", handler);
+
+    if (typeof options.timeout === "number") {
+      timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        window.removeEventListener("beforeinstallprompt", handler);
+        resolve(false);
+      }, options.timeout);
+    }
+  });
+}
+
+// expose globally for convenience
+window.supportsPWAInstall = supportsPWAInstall;
+
 // PWA install utility: call `setupPWAInstall(buttonOrSelector)` to register buttons
 const PWAInstall = (() => {
   let deferredPrompt = null;
@@ -154,9 +199,13 @@ const PWAInstallWithAlert = (() => {
     btn.addEventListener("click", async (ev) => {
       ev.preventDefault();
       if (!deferredPrompt) {
-        alert(
-          "Install is not available on your browser. Please use Chrome, Edge, or a Chromium-based browser on desktop or mobile.",
-        );
+        if (supportsPWAInstall()) {
+          alert("⏳ Please wait for the resources to download before installing.");
+        } else {
+          alert(
+            "Install is not available on your browser. Please use Chrome, Edge, or a Chromium-based browser on desktop or mobile.",
+          );
+        }
         console.log("Install prompt not available");
         return;
       }
@@ -180,3 +229,5 @@ const PWAInstallWithAlert = (() => {
 PWAInstall.setupPWAInstall("#install-button");
 // Register the wide install button with alert mode (always visible)
 PWAInstallWithAlert.setupPWAInstallWithAlert("#wide-install-button");
+
+// alert(supportsPWAInstall());
