@@ -200,7 +200,7 @@ const PWAInstallWithAlert = (() => {
       ev.preventDefault();
       if (!deferredPrompt) {
         if (supportsPWAInstall()) {
-          alert("⏳ Please wait for the resources to download before installing.");
+          alert("⏳ Downloading resources, please wait before download.");
         } else {
           alert(
             "Install is not available on your browser. Please use Chrome, Edge, or a Chromium-based browser on desktop or mobile.",
