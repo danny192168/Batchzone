@@ -176,9 +176,7 @@ const PWAInstallWithAlert = (() => {
   return { setupPWAInstallWithAlert };
 })();
 
-// Register the default install button
+// Register the default install button (if present)
 PWAInstall.setupPWAInstall("#install-button");
-// Also register the CTA install button
-PWAInstall.setupPWAInstall("#install-now-button");
 // Register the wide install button with alert mode (always visible)
 PWAInstallWithAlert.setupPWAInstallWithAlert("#wide-install-button");
