@@ -40,8 +40,8 @@ setTimeout(() => {
   noticeBox.classList.add("opacity-0");
   setTimeout(() => {
     noticeBox.classList.add("hidden");
-  }, 10 * 1000);
-}, 1000);
+  }, 9 * 1000);
+}, 3000);
 
 function endRound() {
   timerBox.innerText = "Time's Up!!";
