@@ -231,3 +231,10 @@ PWAInstall.setupPWAInstall("#install-button");
 PWAInstallWithAlert.setupPWAInstallWithAlert("#wide-install-button");
 
 // alert(supportsPWAInstall());
+
+//update modal
+const updateModal = document.getElementById("update-modal");
+const closeUpdateModalBtn = document.getElementById("close-update-modal-button");
+const proceedUpdateModalBtn = document.getElementById("proceed-update-modal-button");
+
+updateModal.close();

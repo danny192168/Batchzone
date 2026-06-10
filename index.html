@@ -27,6 +27,20 @@
       referrerpolicy="no-referrer"
     />
     <link rel="manifest" href="manifest.json" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-M8MCFCGX");
+    </script>
+    <!-- End Google Tag Manager -->
   </head>
   <body class="bg-gray-900 text-white">
     <header class="bg-white border-b border-gray-200">
@@ -144,7 +158,7 @@
         <div class="w-full flex justify-center mt-6">
           <button
             id="wide-install-button"
-            class="bg-[#1a7a7a] p-2 sm:p-3 font-bold text-md rounded-xl w-xs max-w-full active:bg-gray-200 active:text-gray-700 hover:bg-[#209393] hover:text-gray-100 shadow-lg shadow-[#00000082] outline-none"
+            class="bg-[#1a7a7a] p-3 font-bold text-md rounded-xl w-xs max-w-full active:bg-gray-200 active:text-gray-700 hover:bg-[#209393] hover:text-gray-100 shadow-lg shadow-[#00000082] outline-none"
           >
             Install Now
           </button>
@@ -200,7 +214,7 @@
     <!-- Notice modal -->
     <dialog
       id="notice-modal"
-      class="top-1/2 left-1/2 transform translate-x-[-50%] translate-y-[-50%] inset-0 z-10 bg-gray-900 p-5 outline-none rounded-lg min-h-50 max-w-2xl w-5/6 gap-3 shadow-lg text-white backdrop:bg-black/80"
+      class="top-1/2 left-1/2 transform translate-x-[-50%] translate-y-[-50%] inset-0 z-20 bg-gray-900 p-5 outline-none rounded-lg min-h-50 max-w-2xl w-5/6 gap-3 shadow-lg text-white backdrop:bg-black/80"
     >
       <h2 class="font-bold text-xl mb-2">Notice, this is an early access Product</h2>
       <article class="text-justify text-gray-200">
@@ -227,6 +241,41 @@
         <button
           class="bg-gray-950 p-2 text-white mt-auto mx--auto rounded-lg outline-none font-bold shadow-lg mx-auto w-full max-w-80"
           id="close-modal-button"
+        >
+          Proceed
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Another Dialog modal: Version update -->
+
+    <dialog
+      id="update-modal"
+      class="top-1/2 left-1/2 transform translate-x-[-50%] translate-y-[-50%] inset-0 z-20 bg-gray-800 p-5 outline-none rounded-lg min-h-50 max-w-2xl w-5/6 gap-3 shadow-lg text-white backdrop:bg-black/80"
+    >
+      <h2 class="font-bold text-xl mb-2">Version Update: This won't take long</h2>
+      <article class="text-justify text-gray-200 mb-2">
+        <p>
+          <strong>Bug fix:</strong>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis reiciendis incidunt ipsam!
+        </p>
+        <br />
+        <p>
+          <strong>Feature Update:</strong>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit quasi nobis voluptates eos
+          fuga magni quod doloremque.
+        </p>
+      </article>
+      <div class="w-full flex gap-2">
+        <button
+          class="bg-gray-600 p-2 text-white mt-auto mx--auto rounded-lg outline-none font-bold shadow-lg mx-auto w-full max-w-80 hover"
+          id="close-update-modal-button"
+        >
+          Later
+        </button>
+        <button
+          class="bg-emerald-600 p-2 text-white mt-auto mx--auto rounded-lg outline-none font-bold shadow-lg mx-auto w-full max-w-80"
+          id="proceed-update-modal-button"
         >
           Proceed
         </button>
@@ -306,5 +355,15 @@
     <script>
       sessionStorage.setItem("isPWA", false);
     </script>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-M8MCFCGX"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
   </body>
 </html>

@@ -1,5 +1,5 @@
 // sw.js
-const CACHE_NAME = "pwa-v1";
+const CACHE_NAME = "pwa-v3";
 const ASSETS_TO_PRECACHE = [
   "./",
   "./index.html",

@@ -40,7 +40,7 @@ setTimeout(() => {
   noticeBox.classList.add("opacity-0");
   setTimeout(() => {
     noticeBox.classList.add("hidden");
-  }, 4000);
+  }, 10 * 1000);
 }, 1000);
 
 function endRound() {
